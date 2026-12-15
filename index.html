@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교습비 환불 계산기 | 학원·교습소 학원비 반환 기준 (학원법 시행령 별표 4)</title>
+<meta name="description" content="학원·교습소·공부방 원장님을 위한 무료 교습비 환불 계산기. 학원법 시행령 제18조·별표 4 기준으로 1/3·1/2 구간, 1개월 초과 과정, 5일 이내 반환 기한까지 바로 계산합니다. 학부모에게 보낼 안내 문자 문구도 함께 복사할 수 있습니다.">
+<meta name="keywords" content="교습비 환불 계산기, 학원비 환불 계산, 학원 환불 규정, 교습비 반환 기준, 학원법 시행령 별표4, 학원 중도 퇴원 환불, 교습비 반환 기한 5일, 교습소 환불">
+<meta name="theme-color" content="#12233f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="교습비 환불 계산기 (학원법 시행령 별표 4 기준)">
+<meta property="og:description" content="총 교습시간 1/3·1/2 구간과 1개월 초과 과정을 법령 그대로 계산합니다. 무료, 회원가입 없음, 입력한 정보는 서버로 전송되지 않습니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://globalrich12-sketch.github.io/academy-refund-calculator/">
+<meta property="og:url" content="https://globalrich12-sketch.github.io/academy-refund-calculator/">
+<meta property="og:image" content="https://globalrich12-sketch.github.io/academy-refund-calculator/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#12233f;
+    --navy-2:#1b3157;
+    --ink:#16202e;
+    --ink-soft:#4a596e;
+    --muted:#697b92;
+    --line:#dfe6ef;
+    --line-soft:#eef2f7;
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --accent:#1f6feb;
+    --accent-ink:#0f4fbd;
+    --accent-soft:#eaf2ff;
+    --teal:#0f8a7a;
+    --teal-soft:#e6f6f3;
+    --amber:#b4690e;
+    --amber-soft:#fff4e3;
+    --danger:#b4232a;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 1px 2px rgba(18,35,63,.06), 0 12px 32px -12px rgba(18,35,63,.22);
+    --shadow-sm:0 1px 2px rgba(18,35,63,.06), 0 6px 16px -10px rgba(18,35,63,.25);
+    --num:ui-monospace,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","맑은 고딕",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 480px at 50% -180px, #dfe9fa 0%, rgba(223,233,250,0) 70%),
+      var(--bg);
+    line-height:1.65;
+    font-size:16px;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+  a{color:var(--accent-ink);text-underline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  .wide{max-width:1180px}
+
+  /* ---------- header ---------- */
+  header.top{
+    background:linear-gradient(165deg,var(--navy) 0%, var(--navy-2) 58%, #24406e 100%);
+    color:#fff;
+    padding:26px 0 62px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::after{
+    content:"";position:absolute;inset:auto -80px -160px -80px;height:260px;
+    background:radial-gradient(closest-side, rgba(88,166,255,.22), rgba(88,166,255,0));
+    pointer-events:none;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+    letter-spacing:.02em;color:#bcd3f5;position:relative;z-index:1;
+  }
+  .brand .dot{
+    width:22px;height:22px;border-radius:7px;background:#eaf2ff;color:var(--navy);
+    display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:0
+  }
+  header.top h1{
+    position:relative;z-index:1;
+    margin:16px 0 8px;font-size:clamp(25px,6.4vw,38px);line-height:1.25;letter-spacing:-.03em;font-weight:800;
+  }
+  header.top p.sub{
+    position:relative;z-index:1;margin:0;color:#c8d8ef;font-size:clamp(14px,3.6vw,16px);max-width:46em;
+  }
+  .legal-chip{
+    position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;
+    margin-top:16px;padding:9px 14px;border-radius:14px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    font-size:12.5px;color:#dbe8fb;line-height:1.5
+  }
+  .legal-chip b{color:#fff;font-weight:700}
+  .legal-chip .sep{display:none}
+
+  /* ---------- layout ---------- */
+  main{padding-bottom:56px}
+  .grid{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:18px;
+    margin-top:-42px;position:relative;z-index:2;
+  }
+  .grid > *{min-width:0}
+  @media (min-width:900px){
+    .grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:start;gap:22px}
+    .col-result{position:sticky;top:18px}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 20px;
+  }
+  @media (min-width:600px){ .card{padding:26px 26px} }
+  .card + .card{margin-top:18px}
+  .card h2{
+    margin:0 0 4px;font-size:19px;letter-spacing:-.02em;font-weight:800;
+    display:flex;align-items:center;gap:9px;
+  }
+  .step-no{
+    flex:none;width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:0
+  }
+  .card .hint{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.55}
+
+  /* ---------- fields ---------- */
+  .field{margin-top:16px}
+  .field:first-of-type{margin-top:0}
+  .field > label.lbl, .lbl{
+    display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)
+  }
+  .lbl .opt{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:5px}
+  .input-shell{
+    display:flex;align-items:center;gap:8px;
+    border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fff;
+    padding:0 12px;transition:border-color .15s, box-shadow .15s;
+  }
+  .input-shell:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .input-shell .unit{color:var(--muted);font-size:14px;font-weight:600;flex:none}
+  input[type=text],input[type=number],input[type=date],select{
+    font:inherit;color:inherit;background:transparent;border:0;outline:0;
+    width:100%;padding:13px 0;min-height:48px;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input.money{font-size:20px;font-weight:800;font-family:var(--num);letter-spacing:-.02em}
+  .plain-input{
+    width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+    padding:13px 12px;min-height:48px;background:#fff;transition:border-color .15s, box-shadow .15s
+  }
+  .plain-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);outline:0}
+  select.plain-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:420px){ .row-3{grid-template-columns:1fr 1fr} }
+  .time-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .time-pair .input-shell{padding:0 10px}
+  .time-pair input{font-family:var(--num);font-weight:700;font-size:16px;text-align:right}
+  .time-pair .unit{font-size:13px}
+  .field-help{margin:7px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* segmented */
+  .seg{display:flex;gap:6px;background:var(--line-soft);border-radius:13px;padding:5px}
+  .seg label{flex:1;position:relative;cursor:pointer;min-width:0}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg span{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    min-height:42px;padding:8px 6px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+    transition:background .15s,color .15s,box-shadow .15s;line-height:1.3
+  }
+  .seg span small{display:block;font-weight:600;font-size:11.5px;opacity:.62;line-height:1.35;margin-top:1px}
+  .seg input:checked + span{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+  .seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px}
+
+  .hidden{display:none !important}
+
+  /* ---------- result ---------- */
+  .result-card{
+    background:linear-gradient(170deg,#132a4c 0%, #11233d 60%, #0f1e34 100%);
+    color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    padding:24px 20px;box-shadow:0 18px 44px -18px rgba(10,24,45,.7);position:relative;overflow:hidden
+  }
+  @media (min-width:600px){ .result-card{padding:28px 26px} }
+  .result-card::before{
+    content:"";position:absolute;width:320px;height:320px;right:-140px;top:-150px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(88,166,255,.3), rgba(88,166,255,0));pointer-events:none
+  }
+  .result-label{font-size:13px;color:#9fb9dc;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+  .amount{
+    font-family:var(--num);font-weight:800;letter-spacing:-.03em;line-height:1.1;
+    font-size:clamp(34px,10.5vw,46px);margin:6px 0 2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+    transition:color .2s
+  }
+  .amount .won{font-size:19px;font-weight:700;color:#c9dbf5;letter-spacing:-.01em}
+  .amount.zero{color:#ffd7a8}
+  .bracket{font-size:14px;color:#dbe8fb;font-weight:600}
+  .bracket .chip{
+    display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-size:12.5px;color:#fff;font-weight:700
+  }
+  .gauge{margin:20px 0 6px;height:10px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+  .gauge .fill{
+    position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#5aa2ff,#8ee0cf);transition:width .35s ease
+  }
+  .gauge .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.5)}
+  .gauge .tick.t33{left:33.333%}
+  .gauge .tick.t50{left:50%}
+  .gauge-legend{position:relative;height:16px;font-size:11.5px;color:#93aecf;font-variant-numeric:tabular-nums;margin-top:4px}
+  .gauge-legend span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+  .gauge-legend span:first-child{transform:none}
+  .gauge-legend span:last-child{transform:translateX(-100%)}
+
+  .result-rows{margin:18px 0 0;border-top:1px solid rgba(255,255,255,.13);padding-top:14px}
+  .rrow{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:13.5px;color:#c3d5ec}
+  .rrow b{color:#fff;font-weight:700;font-family:var(--num);text-align:right;white-space:nowrap}
+  .rrow.strong{border-top:1px dashed rgba(255,255,255,.18);margin-top:6px;padding-top:10px}
+  .deadline{
+    margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e7f0fb
+  }
+  .deadline .d-day{font-family:var(--num);font-weight:800;font-size:16px;color:#fff}
+  .deadline small{display:block;color:#9fb9dc;font-size:11.5px;margin-top:3px;line-height:1.45}
+  .result-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-weight:700;border-radius:11px;padding:11px 14px;min-height:44px;
+    border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .08s, background .15s, border-color .15s;text-decoration:none;font-size:14px
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff;flex:1}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-ghost.done{background:var(--teal);border-color:var(--teal)}
+  .msg-box{
+    margin-top:14px;background:rgba(6,16,30,.55);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;padding:12px 14px;font-size:13px;color:#cfdcee;white-space:pre-wrap;line-height:1.6;
+    font-family:inherit;display:none
+  }
+  .msg-box.show{display:block}
+
+  .empty-state{color:#b9cbe4;font-size:14px;padding:6px 0 2px}
+  .warn{
+    margin-top:14px;background:var(--amber-soft);border:1px solid #f2d9b3;color:#6b4712;
+    border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5
+  }
+
+  /* ---------- table / prose ---------- */
+  .prose h2{font-size:20px;margin:0 0 10px}
+  .prose h3{font-size:16px;margin:22px 0 6px;font-weight:800}
+  .prose p{color:var(--ink-soft);font-size:14.5px;margin:10px 0}
+  .prose ul{color:var(--ink-soft);font-size:14.5px;padding-left:20px;margin:10px 0}
+  .prose li{margin:5px 0}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px -4px;padding:0 4px}
+  table.ref{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  table.ref th,table.ref td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+  table.ref th{background:#f7f9fc;font-weight:800;font-size:12.5px;color:var(--ink)}
+  table.ref td.num{font-family:var(--num);font-weight:700;color:var(--ink)}
+  table.ref tr.hi td{background:var(--accent-soft)}
+  table.ref tr.group td{background:#eef3f9;font-weight:800;font-size:12px;color:var(--navy);letter-spacing:.01em}
+  .quote{
+    margin:14px 0;padding:14px 16px;border-left:3px solid var(--accent);
+    background:#f7faff;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--ink-soft)
+  }
+  .quote b{color:var(--ink)}
+  details.faq{
+    border:1px solid var(--line);border-radius:12px;padding:0;margin:10px 0;background:#fff;overflow:hidden
+  }
+  details.faq summary{
+    cursor:pointer;padding:14px 16px;font-weight:700;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:flex-start
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"Q";flex:none;color:var(--accent);font-weight:800;font-size:13px;margin-top:2px}
+  details.faq[open] summary{border-bottom:1px solid var(--line-soft);background:#fbfcfe}
+  details.faq .a{padding:13px 16px 15px 36px;font-size:14px;color:var(--ink-soft)}
+  details.faq .a p{margin:0 0 8px}
+  details.faq .a p:last-child{margin-bottom:0}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    border:1px solid #d7e6ff;border-radius:var(--radius);
+    background:linear-gradient(180deg,#f7fbff 0%,#eef5ff 100%);
+    padding:24px 20px;box-shadow:var(--shadow-sm)
+  }
+  @media (min-width:600px){ .cta{padding:28px 26px} }
+  .cta .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    color:var(--accent-ink);background:#fff;border:1px solid #d7e6ff;border-radius:999px;padding:4px 10px
+  }
+  .cta h2{margin:12px 0 6px;font-size:clamp(19px,4.6vw,23px);letter-spacing:-.025em;font-weight:800;color:var(--navy)}
+  .cta p.lead{margin:0;color:var(--ink-soft);font-size:14.5px}
+  .includes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+  .includes li{display:flex;gap:10px;font-size:14px;color:var(--ink)}
+  .includes .ic{
+    flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #cfe0fb;color:var(--accent-ink);
+    display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px
+  }
+  .includes small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+  .cta-actions{display:grid;gap:9px;margin-top:18px}
+  @media (min-width:520px){ .cta-actions{grid-template-columns:1fr 1fr} }
+  .btn-primary{
+    background:linear-gradient(180deg,#2b7bf3,#1a63d8);color:#fff;box-shadow:0 8px 18px -8px rgba(31,111,235,.7);
+    padding:14px 16px;min-height:52px;font-size:15px;border:0
+  }
+  .btn-primary small{display:block;font-weight:600;font-size:11.5px;color:#dbe9ff;margin-top:2px}
+  .btn-secondary{background:#fff;border:1.5px solid #c9dcfa;color:var(--accent-ink);padding:14px 16px;min-height:52px;font-size:15px}
+  .btn-secondary small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);min-height:46px}
+  .cta .store-link{display:flex;justify-content:center;margin-top:12px}
+  .cta-actions .btn span{text-align:center;width:100%}
+  .mini-note{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);background:#fff;padding:26px 0 34px;margin-top:8px;
+    color:var(--muted);font-size:12.5px;line-height:1.7
+  }
+  footer .fwrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  footer strong{color:var(--ink-soft)}
+  footer .disc{
+    margin-top:12px;padding:12px 14px;background:#f7f9fc;border:1px solid var(--line-soft);border-radius:12px;color:var(--ink-soft)
+  }
+  footer a{color:var(--ink-soft)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .end-cta{
+    margin-top:24px;padding:18px;border:1px solid #d7e6ff;border-radius:14px;
+    background:linear-gradient(180deg,#f7fbff,#eef5ff);display:grid;gap:14px
+  }
+  .end-cta strong{display:block;font-size:15px;letter-spacing:-.02em;color:var(--navy)}
+  .end-cta p{margin:5px 0 0;font-size:13px;color:var(--ink-soft)}
+  .end-cta-btns{display:grid;gap:8px}
+  @media (min-width:560px){ .end-cta-btns{grid-template-columns:1fr 1fr} }
+  @media print{
+    header.top{background:#fff;color:#000;padding:0 0 10px}
+    header.top h1,header.top p.sub,.brand,.legal-chip{color:#000}
+    .result-actions,.cta-actions{display:none}
+    .card,.result-card,.cta{box-shadow:none;break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true">랩</span> 학원행정서식랩 · 무료 계산기</div>
+    <h1>교습비 환불 계산기</h1>
+    <p class="sub">학원·교습소·공부방에서 중도 퇴원 요청이 왔을 때, <b style="color:#fff">학원법 시행령 제18조·별표 4</b> 기준으로 반환액과 반환 기한을 30초 안에 계산합니다.</p>
+    <div class="legal-chip">
+      <span><b>적용 법령</b> 학원법 시행령 제18조·별표 4</span>
+      <span class="sep" aria-hidden="true">|</span>
+      <span>[시행 2026. 10. 1.] 대통령령 제36703호</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap grid">
+
+    <!-- ============ 입력 ============ -->
+    <section class="col-form" aria-labelledby="form-title">
+      <div class="card">
+        <h2 id="form-title"><span class="step-no">1</span>납부 정보</h2>
+        <p class="hint">학부모에게 받은 금액과 교습기간을 넣어 주세요. 입력한 내용은 화면 밖으로 전송되지 않습니다.</p>
+
+        <div class="field">
+          <label class="lbl" for="paid">납부한 교습비등 총액</label>
+          <div class="input-shell">
+            <input id="paid" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="600,000" aria-describedby="paid-help" value="600,000">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-help" id="paid-help">수강료만이 아니라 <b>교재비 등 함께 받은 경비</b>를 포함한 금액입니다(법 제2조 제6호 ‘교습비등’).</p>
+        </div>
+
+        <div class="field">
+          <span class="lbl">교습기간</span>
+          <div class="seg" role="radiogroup" aria-label="교습기간">
+            <label><input type="radio" name="period" value="month" checked><span>1개월 이내</span></label>
+            <label><input type="radio" name="period" value="multi"><span>1개월 초과</span></label>
+          </div>
+        </div>
+
+        <div id="multi-fields" class="hidden">
+          <div class="field">
+            <div class="row">
+              <div>
+                <label class="lbl" for="months">총 교습기간</label>
+                <div class="input-shell">
+                  <input id="months" type="number" inputmode="numeric" min="2" max="60" step="1" value="3" aria-describedby="months-help">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+              <div>
+                <label class="lbl" for="monthIndex">그만둔 달</label>
+                <select id="monthIndex" class="plain-input" aria-describedby="months-help"></select>
+              </div>
+            </div>
+            <p class="field-help" id="months-help">1개월을 넘겨 한꺼번에 낸 경우, <b>그만둔 달은 별표 4 구간 기준</b>으로, <b>남은 달은 전액</b>으로 계산합니다.</p>
+          </div>
+          <div class="field">
+            <label class="lbl" for="monthFee">그만둔 달의 교습비 <span class="opt">비우면 총액 ÷ 개월</span></label>
+            <div class="input-shell">
+              <input id="monthFee" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="자동 계산">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step-no">2</span>반환사유</h2>
+        <p class="hint">누구의 사정으로 그만두게 되었는지에 따라 계산식이 달라집니다. 별표 4는 사유별로 줄이 갈리는 표입니다.</p>
+
+        <div class="field">
+          <div class="seg" role="radiogroup" aria-label="반환사유">
+            <label><input type="radio" name="reason" value="self" checked><span>학습자 본인 사정<small>본인이 그만둠</small></span></label>
+            <label><input type="radio" name="reason" value="academy"><span>학원 사정<small>폐원·수업 중단·격리</small></span></label>
+          </div>
+        </div>
+
+        <!-- 본인 사정 -->
+        <div id="self-fields">
+          <div class="field">
+            <span class="lbl">무엇으로 경과를 세나요?</span>
+            <div class="seg" role="radiogroup" aria-label="경과 기준">
+              <label><input type="radio" name="unit" value="time" checked><span>교습시간</span></label>
+              <label><input type="radio" name="unit" value="count"><span>수업 회차</span></label>
+            </div>
+            <p class="field-help">법령의 기준은 <b>총 교습시간</b>입니다(별표 4 비고 1). 회차로 넣어도 매 회차 수업시간이 같다면 결과는 같습니다.</p>
+          </div>
+
+          <div class="field" id="time-fields">
+            <div class="row">
+              <div>
+                <span class="lbl" id="total-lbl">총 교습시간</span>
+                <div class="time-pair">
+                  <div class="input-shell"><input id="totalH" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="48" value="48" aria-label="총 교습시간(시간)"><span class="unit">시간</span></div>
+                  <div class="input-shell"><input id="totalM" type="number" inputmode="numeric" min="0" max="59" step="5" placeholder="0" aria-label="총 교습시간(분)"><span class="unit">분</span></div>
+                </div>
+              </div>
+              <div>
+                <span class="lbl" id="elapsed-lbl">경과한 교습시간</span>
+                <div class="time-pair">
+                  <div class="input-shell"><input id="elapsedH" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="20" value="20" aria-label="경과한 교습시간(시간)"><span class="unit">시간</span></div>
+                  <div class="input-shell"><input id="elapsedM" type="number" inputmode="numeric" min="0" max="59" step="5" placeholder="0" aria-label="경과한 교습시간(분)"><span class="unit">분</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="field-help" id="unit-help"><b>예시 값이 채워져 있습니다.</b> 숫자만 바꾸면 바로 다시 계산됩니다. 1개월 과정에서 주 2회·1시간 수업이면 총 교습시간은 8시간입니다.</p>
+          </div>
+        </div>
+
+        <!-- 학원 사정 -->
+        <div id="academy-fields" class="hidden">
+          <div class="field">
+            <div class="row">
+              <div>
+                <label class="lbl" for="startDate">교습 시작일</label>
+                <div class="input-shell"><input id="startDate" type="date"></div>
+              </div>
+              <div>
+                <label class="lbl" for="endDate">교습 종료일</label>
+                <div class="input-shell"><input id="endDate" type="date"></div>
+              </div>
+            </div>
+            <p class="field-help">학원 사정은 비율 구간이 아니라 <b>일할계산</b>입니다. 납부액을 교습기간 일수로 나눠, 실제로 지난 날짜만큼만 빼고 돌려줍니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="eventDate">반환사유가 발생한 날</label>
+          <div class="input-shell"><input id="eventDate" type="date"></div>
+          <p class="field-help">학부모가 그만두겠다고 알린 날(또는 학원 사정이 생긴 날)입니다. 이 날부터 <b>5일 이내</b>에 반환해야 하므로 기한도 함께 계산합니다.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="startDateSelf">교습 시작일 <span class="opt">선택 · 시작 전이면 전액</span></label>
+          <div class="input-shell"><input id="startDateSelf" type="date"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ 결과 ============ -->
+    <section class="col-result" aria-labelledby="result-title" aria-live="polite">
+      <div class="result-card" id="result">
+        <div class="result-label"><span aria-hidden="true">₩</span> <span id="result-title">반환 예상액</span></div>
+        <div class="amount" id="amount"><span id="amount-num">—</span><span class="won">원</span></div>
+        <div class="bracket" id="bracket">금액과 교습시간을 입력하면 바로 계산됩니다.</div>
+
+        <div class="gauge" id="gauge" hidden>
+          <div class="fill" id="gauge-fill"></div>
+          <div class="tick t33" title="1/3"></div>
+          <div class="tick t50" title="1/2"></div>
+        </div>
+        <div class="gauge-legend" id="gauge-legend" hidden>
+          <span style="left:0">0%</span><span style="left:33.333%">1/3</span><span style="left:50%">1/2</span><span style="left:100%">100%</span>
+        </div>
+
+        <div class="result-rows" id="rows" hidden></div>
+
+        <div class="deadline" id="deadline" hidden></div>
+
+        <div class="result-actions" id="actions" hidden>
+          <button class="btn btn-ghost" id="copy-summary" type="button">계산 결과 복사</button>
+          <button class="btn btn-ghost" id="copy-letter" type="button">안내 문자 복사</button>
+        </div>
+        <pre class="msg-box" id="msgbox" aria-live="polite"></pre>
+
+        <div class="warn hidden" id="warn"></div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta" id="cta">
+        <span class="eyebrow">여기서 끝내지 마세요</span>
+        <h2>학부모에게 보낼 환불 안내 문자,<br>그대로 쓰세요</h2>
+        <p class="lead">계산은 무료입니다. 계산 뒤에 남는 일 — 학부모에게 보낼 안내 문자, 수강계약서·반환규정 정리, 원생별 수납·환불 엑셀 — 은 학원행정서식랩에 정리해 두었습니다.</p>
+        <ul class="includes">
+          <li><span class="ic" aria-hidden="true">1</span><span>학부모 안내문 문구 30종<small>환불·미납·교습비 인상 등 9개 상황 × 두 가지 톤 — 기본 구성에 포함</small></span></li>
+          <li><span class="ic" aria-hidden="true">2</span><span>사용 가이드<small>첫 10분 세팅 순서 + 발송 전 체크리스트 6항목 — 기본 구성에 포함</small></span></li>
+          <li><span class="ic" aria-hidden="true">3</span><span>수강계약서 10개 조항 + 반환규정·개인정보 동의서 + 수납·환불 엑셀 6시트<small>'전체' 옵션에서 함께 받습니다(+10,000원)</small></span></li>
+        </ul>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://ctee.kr/item/store/124223" target="_blank" rel="noopener">
+            <span>안내문 30종 + 가이드 · 5,000원<small>정가 9,900원 · 결제 즉시 다운로드</small></span>
+          </a>
+          <a class="btn btn-secondary" href="https://ctee.kr/item/store/124224" target="_blank" rel="noopener">
+            <span>안내문 30종만 · 3,900원<small>문구만 먼저 필요할 때</small></span>
+          </a>
+        </div>
+        <div class="store-link">
+          <a class="btn btn-line" href="https://ctee.kr/place/academykit" target="_blank" rel="noopener">상점 전체 보기 (학원행정서식랩)</a>
+        </div>
+        <p class="mini-note">계약서·동의서·환불계산 엑셀까지 필요하시면 5,000원 상품에서 <b>'전체' 옵션(+10,000원)</b>을 고르시면 됩니다. 결제·다운로드는 크티(ctee.kr)에서 이루어지고 구매 즉시 내려받을 수 있습니다. 이 계산기와 위 상품은 같은 곳에서 만든 자료이고, 상품 설명에는 생성형 AI 활용 사실을 표시했습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 설명 + FAQ ============ -->
+  <div class="wrap" style="margin-top:26px">
+      <div class="card prose">
+        <h2>별표 4 한눈에 보기</h2>
+        <p>학습자가 본인의 의사로 그만둔 경우(제18조 제2항 제3호)의 반환 기준입니다. 독서실과 원격교습은 별도 기준이 있습니다.</p>
+        <div class="table-scroll">
+          <table class="ref">
+            <thead>
+              <tr><th style="width:56%">반환사유 발생일</th><th>반환금액</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><td colspan="2">교습기간 1개월 이내</td></tr>
+              <tr><td>교습 시작 전</td><td class="num">납부액 전액</td></tr>
+              <tr class="hi"><td>총 교습시간의 1/3 경과 전</td><td class="num">납부액의 2/3</td></tr>
+              <tr class="hi"><td>1/3 경과 후 ~ 1/2 경과 전</td><td class="num">납부액의 1/2</td></tr>
+              <tr><td>1/2 경과 후</td><td class="num">반환하지 않음</td></tr>
+              <tr class="group"><td colspan="2">교습기간 1개월 초과</td></tr>
+              <tr><td>교습 시작 전</td><td class="num">납부액 전액</td></tr>
+              <tr class="hi"><td>교습 시작 후</td><td>당월 산정액 + 나머지 달 전액</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="quote">
+          <b>별표 4 비고 1.</b> 총 교습시간은 교습기간 중의 총 교습시간을 말하며, 반환금액의 산정은 반환사유가 발생한 날까지 경과된 교습시간을 기준으로 한다.
+        </div>
+        <p>‘절반 지나면 한 푼도 못 받는다’는 말은 <b>1개월 이내 과정</b>에서만 맞습니다. 3개월·6개월치를 미리 낸 경우에는 그만둔 달만 구간으로 계산하고, 아직 시작하지 않은 달은 전액을 더합니다.</p>
+      </div>
+
+    <div class="card prose" style="margin-top:18px">
+      <h2>이 계산기가 쓰는 기준 (2026년 12월 확인)</h2>
+      <p>교습비 반환의 근거는 <b>학원의 설립·운영 및 과외교습에 관한 법률(학원법) 제18조</b>와 같은 법 시행령 <b>제18조·별표 4</b>입니다. 학원, 교습소, 개인과외교습자에게 같은 기준이 적용되고, 독서실만 하루 단위로 따로 계산합니다.</p>
+
+      <h3>1. 반환사유는 네 가지</h3>
+      <ul>
+        <li><b>제1호</b> 학습자가 학원으로부터 격리된 경우</li>
+        <li><b>제1호의2</b> 학원 등록이 말소되거나 교습소가 폐지된 경우, 교습 정지명령을 받은 경우</li>
+        <li><b>제2호</b> 학원설립·운영자, 교습자, 개인과외교습자가 교습을 할 수 없거나 학습장소를 제공할 수 없게 된 경우</li>
+        <li><b>제3호</b> 학습자가 본인의 의사로 수강 또는 학습장소 사용을 포기한 경우</li>
+      </ul>
+      <p>1호·1호의2호·2호는 <b>일할계산</b>(이미 납부한 교습비등 − 일할계산액 × 교습 시작일부터 사유 발생일 전날까지 일수)이고, 3호만 1/3·1/2 구간표를 씁니다. 단순히 다니기 싫어져 그만두는 것도 반환사유이고, 달라지는 것은 <b>반환액</b>입니다.</p>
+
+      <h3>2. 반환 기한은 5일</h3>
+      <p>시행령 제18조 제3항은 “별표 4의 반환기준에 따라 <b>반환사유 발생일부터 5일 이내</b>에 교습비등을 반환하여야 한다”고 정합니다. 반면 제4항의 감면은 “할 수 있다”는 재량입니다. 기한이 있는 의무와 재량은 다릅니다.</p>
+
+      <h3>3. 2026년 10월 1일 시행령이 바뀌었는데, 반환 기준은 그대로입니다</h3>
+      <p>현행 시행령은 [시행 2026. 10. 1.] [대통령령 제36703호, 2026. 9. 29., 일부개정]입니다. 이번 개정은 제18조와 별표 4의 반환기준 문언을 바꾸지 않았습니다. 제18조의 최근 개정 표시는 2020. 3. 31.이고, 별표 4의 1/3·1/2 구간 문언은 2011. 10. 25. 개정 이후 같은 내용으로 유지되고 있습니다. “10월부터 환불 기준이 바뀐다”는 이야기는 <b>이 조항에 대해서는 사실이 아닙니다</b>.</p>
+
+      <h3>4. 총 교습시간은 달력이 아니라 수업시간</h3>
+      <p>비고 1이 “총 교습시간은 교습기간 중의 총 교습시간”이라고 정하고, 반환액 산정은 사유 발생일까지 <b>경과된 교습시간</b>을 기준으로 합니다. 그래서 주 2회 수업과 주 5회 수업은 같은 날짜에 그만둬도 경과율이 다릅니다. 결석·보강·휴강을 어떻게 셀지는 법령에 명시가 없으므로, 등록 안내문과 수강계약서에 미리 적어 두는 것이 분쟁을 줄이는 방법입니다.</p>
+
+      <h2 style="margin-top:30px">자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>학원비 환불의 ‘1/3, 1/2’은 무엇을 기준으로 하나요?</summary>
+        <div class="a"><p>날짜가 아니라 <b>총 교습시간</b>입니다. 1개월 과정에서 주 2회·1시간 수업이면 총 교습시간이 8시간이고, 1/3은 2시간 40분, 1/2은 4시간입니다. 그만두기까지 실제로 진행된 교습시간이 1/3을 넘지 않았으면 납부액의 2/3, 1/3을 넘고 1/2 전이면 1/2, 1/2을 넘으면 반환액이 없습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>절반 넘게 다닌 뒤 그만두면 정말 한 푼도 못 받나요?</summary>
+        <div class="a"><p>1개월 이내 과정은 그렇습니다(별표 4). 다만 3개월·6개월처럼 <b>1개월을 초과해 미리 낸 경우</b>에는 그만둔 달만 구간으로 계산하고 <b>남은 달은 전액</b>을 반환합니다. “전액 미반환”을 모든 경우로 설명하면 민원이 생깁니다. 또 학원 내부 규정이나 학부모와의 약정이 학습자에게 더 유리하면 그 기준이 우선합니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>환불은 며칠 안에 해야 하나요?</summary>
+        <div class="a"><p><b>반환사유가 발생한 날부터 5일 이내</b>입니다(시행령 제18조 제3항). 이 계산기는 그 5일째 되는 날을 함께 보여 줍니다. 기산일과 공휴일 처리에 해석 여지가 있으니 기한을 꽉 채우기보다 여유를 두는 편이 안전합니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>학원이 폐원하면 어떻게 계산하나요?</summary>
+        <div class="a"><p>학원 사정(제1호의2·제2호)은 구간표가 아니라 <b>일할계산</b>입니다. 이미 납부한 교습비등에서, 교습 시작일부터 교습할 수 없게 된 날의 전날까지 일수만큼 일할금액을 빼고 돌려줍니다. 이 계산기의 ‘학원 사정’을 고르고 시작일·종료일·사유 발생일을 넣으면 됩니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>교재비·특강비도 환불 대상인가요?</summary>
+        <div class="a"><p>법 제2조 제6호의 ‘교습비등’은 수강료·이용료·교습료와 <b>그 외에 추가로 납부하는 모든 경비(기타경비)</b>를 말합니다. 별표 4가 계산하는 대상도 교습비등입니다. 다만 실비 성격의 교재를 이미 사용·개봉한 경우 등은 학원 규정과 약정으로 다투어질 수 있어, 수납할 때 항목과 반환 기준을 나눠 고지해 두는 것이 좋습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>더 많이 돌려줘도 되나요?</summary>
+        <div class="a"><p>됩니다. 시행령 제18조 제4항은 학원설립·운영자 또는 교습자가 “해당 학원 또는 교습소의 운영에 지장이 없는 범위에서 교습비등을 감면할 수 있다”고 정합니다. 별표 4는 <b>최소 기준</b>이지 상한이 아닙니다. 감면했다면 그 사실과 근거를 안내 문자에 남겨 두세요.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>환불 규정은 어디에 게시해야 하나요?</summary>
+        <div class="a"><p>법 제15조 제3항은 교습비등과 그 반환에 관한 사항을 학습자가 보기 쉬운 장소에 게시하고, 요구가 있으면 서면으로 고지하도록 합니다. 상담실·데스크, 등록 안내문, 수강계약서에 같은 기준을 적어 두면 “들어본 적 없다”는 분쟁이 줄어듭니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>계산 결과를 그대로 학부모에게 보내도 되나요?</summary>
+        <div class="a"><p>‘안내 문자 복사’ 버튼이 만드는 문구는 계산 내역과 근거를 담은 초안입니다. 학원명·계좌·담당자 이름을 넣고, 금액은 한 번 더 확인한 뒤 보내세요. 이 계산기는 참고 도구이며 법률 자문이 아닙니다.</p></div>
+      </details>
+
+      <div class="end-cta">
+        <div>
+          <strong>계산은 여기서 끝나지만, 학부모에게 보낼 문자는 남습니다.</strong>
+          <p>학부모 안내문 문구 30종 + 사용 가이드를 5,000원에 받으실 수 있습니다. 계약서·동의서·환불계산 엑셀은 '전체' 옵션(+10,000원)에 포함됩니다.</p>
+        </div>
+        <div class="end-cta-btns">
+          <a class="btn btn-primary" href="https://ctee.kr/item/store/124223" target="_blank" rel="noopener">안내문 30종 5,000원</a>
+          <a class="btn btn-secondary" href="https://ctee.kr/place/academykit" target="_blank" rel="noopener">상점 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="fwrap">
+    <strong>교습비 환불 계산기</strong> · 무료 · 회원가입 없음 · 입력값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.<br>
+    근거: 학원의 설립·운영 및 과외교습에 관한 법률 제15조·제18조, 같은 법 시행령 제18조 및 별표 4.
+    <div class="disc">
+      <strong>꼭 확인해 주세요.</strong> 이 계산기는 학원·교습소·개인과외교습자의 반환액 산정을 돕는 참고 도구이며 법률·세무·노무 자문이 아닙니다. 지방자치단체 조례, 학원 내부 규정, 학부모와의 약정이 학습자에게 더 유리하면 그 기준이 우선합니다. 금액이 걸린 사안은 관할 교육지원청 또는 법률 전문가의 확인을 권합니다. 시행령·별표의 최신 내용은 국가법령정보센터에서 확인하세요.<br><br>
+      제작: 학원행정서식랩(킹스 주식회사) · 대표 서경하 · 사업자등록번호 626-81-01149 · 경기도 김포시 김포한강9로75번길 142, 1동 419호(구래동)<br>
+      이 계산기는 생성형 AI로 초안을 만들고, 법령 조항 대조와 계산 검증을 거쳐 공개했습니다.
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "교습비 환불 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "학원법 시행령 제18조·별표 4 기준으로 학원·교습소 교습비 반환액과 5일 반환 기한을 계산하는 무료 웹 도구입니다.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "publisher": {"@type": "Organization", "name": "학원행정서식랩"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"학원비 환불의 1/3, 1/2은 무엇을 기준으로 하나요?","acceptedAnswer":{"@type":"Answer","text":"날짜가 아니라 총 교습시간입니다. 1개월 과정에서 주 2회·1시간 수업이면 총 교습시간이 8시간이고 1/3은 2시간 40분, 1/2은 4시간입니다. 경과 교습시간이 1/3을 넘지 않으면 납부액의 2/3, 1/3을 넘고 1/2 전이면 1/2, 1/2을 넘으면 반환액이 없습니다."}},
+    {"@type":"Question","name":"절반 넘게 다닌 뒤 그만두면 한 푼도 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"1개월 이내 과정은 별표 4에 따라 반환액이 없습니다. 다만 3개월·6개월처럼 1개월을 초과해 미리 낸 경우에는 그만둔 달만 구간으로 계산하고 남은 달은 전액을 반환합니다."}},
+    {"@type":"Question","name":"환불은 며칠 안에 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"학원법 시행령 제18조 제3항에 따라 반환사유가 발생한 날부터 5일 이내에 반환해야 합니다."}},
+    {"@type":"Question","name":"학원이 폐원하면 환불은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"학원 사정은 구간표가 아니라 일할계산입니다. 이미 납부한 교습비등에서 교습 시작일부터 교습할 수 없게 된 날의 전날까지 일수만큼 일할금액을 빼고 반환합니다."}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- helpers ---------------- */
+  const $ = (id) => document.getElementById(id);
+  const num = (v) => { const n = Number(String(v).replace(/[^\d\-]/g, "")); return isFinite(n) ? n : 0; };
+  const won = (n) => Math.round(n).toLocaleString("ko-KR");
+  const pct1 = (r) => (r * 100).toFixed(1) + "%";
+  const EPS = 1e-9;
+  const DAY = 86400000;
+
+  function parseDate(v){ if(!v) return null; const p = v.split("-").map(Number); if(p.length!==3||!p[0]) return null;
+    const d = new Date(p[0], p[1]-1, p[2]); return isNaN(d.getTime()) ? null : d; }
+  function fmtDate(d){ if(!d) return ""; return d.getFullYear() + ". " + (d.getMonth()+1) + ". " + d.getDate() + "."; }
+  const WD = ["일","월","화","수","목","금","토"];
+  function addDays(d, n){ const x = new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function dayDiff(a, b){ return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()) - Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY); }
+  function todayISO(){ const d = new Date(); const p = (n)=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+
+  /* ---------------- core (별표 4) ---------------- */
+  // 학습자 본인 사정, 교습기간 1개월 이내: 경과율 -> 반환율
+  function bracket(ratio){
+    if (ratio <= 1/3 + EPS) return { rate: 2/3, key:"oneThird",
+      label:"총 교습시간의 1/3 경과 전", rule:"납부액의 2/3 반환" };
+    if (ratio <= 1/2 + EPS) return { rate: 1/2, key:"oneHalf",
+      label:"1/3 경과 후 ~ 1/2 경과 전", rule:"납부액의 1/2 반환" };
+    return { rate: 0, key:"over",
+      label:"총 교습시간의 1/2 경과 후", rule:"반환하지 않음(반환액 0원)" };
+  }
+
+  function compute(s){
+    const res = { ok:false, paid:s.paid, warnings:[], rows:[], ratio:null, amount:0, bracket:null, kind:s.kind };
+
+    if (!s.paid || s.paid <= 0){
+      res.message = "납부한 교습비를 입력하면 바로 계산됩니다.";
+      return res;
+    }
+
+    /* --- 학원 사정: 일할계산 --- */
+    if (s.reason === "academy"){
+      if (!s.startDate || !s.endDate || !s.eventDate){
+        res.message = "학원 사정은 교습 시작일·종료일·사유 발생일이 모두 있어야 계산됩니다.";
+        return res;
+      }
+      if (s.endDate < s.startDate){ res.message = "교습 종료일이 시작일보다 빠릅니다."; return res; }
+      if (s.eventDate < s.startDate){ res.message = "사유 발생일이 교습 시작일보다 빠릅니다. 시작 전이라면 전액 반환입니다."; return res; }
+      const totalDays = dayDiff(s.startDate, s.endDate) + 1;           // 계약 일수
+      const elapsedDays = Math.min(dayDiff(s.startDate, s.eventDate), totalDays); // 시작일~전날까지
+      let perDay = s.paid / totalDays;
+      let deduct = perDay * elapsedDays;
+      let amount = Math.max(0, Math.min(s.paid, s.paid - deduct));
+      res.ok = true;
+      res.amount = amount;
+      res.rows = [
+        ["납부액", won(s.paid) + "원"],
+        ["교습기간", totalDays + "일 (" + fmtDate(s.startDate) + " ~ " + fmtDate(s.endDate) + ")"],
+        ["경과 일수 (시작일 ~ 사유 발생일 전날)", elapsedDays + "일"],
+        ["일할계산액", won(perDay) + "원 × " + elapsedDays + "일 = " + won(deduct) + "원"],
+        ["반환액", won(amount) + "원"]
+      ];
+      res.bracketText = "학원 사정(일할계산) · 별표 4 제1호·제1호의2·제2호";
+      res.gaugeRatio = null;
+      res.deadline = s.eventDate ? addDays(s.eventDate, 5) : null;
+      res.summaryTitle = "학원 사정 · 일할계산";
+      return res;
+    }
+
+    /* --- 학습자 본인 사정 --- */
+    if (s.eventDate && s.selfStart && s.eventDate < s.selfStart){
+      res.ok = true; res.kind = "full";
+      res.amount = s.paid;
+      res.bracketText = "교습 시작 전 · 별표 4";
+      res.rows = [["납부액", won(s.paid)+"원"], ["반환액", won(s.paid)+"원 (전액)"]];
+      res.deadline = addDays(s.eventDate, 5);
+      res.summaryTitle = "교습 시작 전 · 전액 반환";
+      return res;
+    }
+
+    if (!(s.total > 0)){
+      res.message = s.unit === "time" ? "총 교습시간을 입력해 주세요." : "총 수업 회차를 입력해 주세요.";
+      return res;
+    }
+    if (s.elapsed < 0 || s.elapsed > s.total + EPS){
+      res.message = "경과한 교습시간이 총 교습시간보다 큽니다. 숫자를 확인해 주세요.";
+      return res;
+    }
+    if (s.elapsed <= EPS){
+      res.ok = true; res.kind = "full";
+      res.amount = s.paid;
+      res.bracketText = "경과 교습시간 0 · 교습 시작 전";
+      res.rows = [["납부액", won(s.paid)+"원"], ["경과 교습시간", "0"], ["반환액", won(s.paid)+"원 (전액)"]];
+      res.deadline = s.eventDate ? addDays(s.eventDate, 5) : null;
+      res.summaryTitle = "교습 시작 전 · 전액 반환";
+      return res;
+    }
+
+    const ratio = s.elapsed / s.total;
+    const br = bracket(ratio);
+    res.ratio = ratio;
+    res.bracket = br;
+
+    if (s.period === "multi"){
+      const months = Math.max(1, s.months);
+      const mi = Math.min(Math.max(1, s.monthIndex), months);
+      const fee = s.monthFee > 0 ? s.monthFee : s.paid / months;
+      const curBase = Math.min(fee, s.paid);
+      const curAmount = curBase * br.rate;
+      const remainMonths = Math.max(0, months - mi);
+      const remainAmount = remainMonths * fee;
+      let amount = Math.min(s.paid, curAmount + remainAmount);
+      res.ok = true; res.kind = "multi"; res.amount = amount;
+      res.rows = [
+        ["납부액", won(s.paid) + "원 (" + months + "개월)"],
+        ["경과율 (" + (s.unit==="time" ? "교습시간" : "수업 회차") + ")", fmtUnits(s, s.elapsed) + " / " + fmtUnits(s, s.total) + " = " + pct1(ratio)],
+        ["그만둔 달(" + mi + "개월차) 구간", br.label],
+        ["그만둔 달 반환", won(curBase) + "원의 " + (br.rate===2/3?"2/3":br.rate===1/2?"1/2":"0") + " = " + won(curAmount) + "원"],
+        ["나머지 " + remainMonths + "개월 전액", won(remainAmount) + "원"],
+        ["반환액", won(amount) + "원"]
+      ];
+      if (br.rate === 0 && remainMonths === 0) res.warnings.push("그만둔 달이 마지막 달이고 1/2을 지나, 이번 계산에서는 반환액이 0원입니다.");
+      res.bracketText = "1개월 초과 · 그만둔 달 " + (br.rate===2/3?"2/3":br.rate===1/2?"1/2":"반환 없음") + " + 나머지 달 전액";
+      res.gaugeRatio = ratio;
+      res.deadline = s.eventDate ? addDays(s.eventDate, 5) : null;
+      res.summaryTitle = "1개월 초과 과정";
+      return res;
+    }
+
+    // 1개월 이내
+    let amount = s.paid * br.rate;
+    res.ok = true; res.kind = "month"; res.amount = amount;
+    res.rows = [
+      ["납부액", won(s.paid) + "원"],
+      ["경과율 (" + (s.unit==="time" ? "교습시간" : "수업 회차") + ")", fmtUnits(s, s.elapsed) + " / " + fmtUnits(s, s.total) + " = " + pct1(ratio)],
+      ["적용 구간", br.label],
+      ["반환율", br.rule],
+      ["반환액", won(amount) + "원"]
+    ];
+    if (br.rate === 0) res.warnings.push("1/2을 지나 반환액이 0원입니다. 다만 학원 규정·약정이 더 유리하면 그 기준이 우선합니다.");
+    res.bracketText = "1개월 이내 · " + br.label;
+    res.gaugeRatio = ratio;
+    res.deadline = s.eventDate ? addDays(s.eventDate, 5) : null;
+    res.summaryTitle = "1개월 이내 과정";
+    return res;
+  }
+
+  /* ---------------- read form ---------------- */
+  function readState(){
+    const period = document.querySelector('input[name=period]:checked').value;
+    const reason = document.querySelector('input[name=reason]:checked').value;
+    const unit = document.querySelector('input[name=unit]:checked').value;
+    const tH = num($("totalH").value), tM = num($("totalM").value);
+    const eH = num($("elapsedH").value), eM = num($("elapsedM").value);
+    return {
+      paid: num($("paid").value),
+      period, reason, unit,
+      months: num($("months").value) || 1,
+      monthIndex: num($("monthIndex").value) || 1,
+      monthFee: num($("monthFee").value),
+      total: unit === "time" ? (tH*60 + tM) : num($("totalH").value || 0),
+      elapsed: unit === "time" ? (eH*60 + eM) : num($("elapsedH").value || 0),
+      startDate: parseDate($("startDate").value),
+      endDate: parseDate($("endDate").value),
+      eventDate: parseDate($("eventDate").value),
+      selfStart: parseDate($("startDateSelf").value)
+    };
+  }
+
+  /* ---------------- render ---------------- */
+  let lastName = "";
+
+  function render(){
+    const s = readState();
+    const r = compute(s);
+    const amountEl = $("amount"), amountNum = $("amount-num");
+    const bracketEl = $("bracket"), rowsEl = $("rows"), deadlineEl = $("deadline");
+    const warnEl = $("warn"), gauge = $("gauge"), fill = $("gauge-fill"), legend = $("gauge-legend");
+    const actions = $("actions");
+
+    warnEl.classList.add("hidden"); warnEl.textContent = "";
+    $("msgbox").classList.remove("show");
+
+    if (!r.ok){
+      amountNum.textContent = "—";
+      amountEl.classList.remove("zero");
+      bracketEl.textContent = r.message || "값을 입력하면 바로 계산됩니다.";
+      rowsEl.hidden = true; deadlineEl.hidden = true; gauge.hidden = true; legend.hidden = true;
+      actions.hidden = true;
+      return;
+    }
+
+    amountNum.textContent = won(r.amount);
+    amountEl.classList.toggle("zero", r.amount === 0);
+    bracketEl.innerHTML = '';
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = r.bracketText;
+    bracketEl.appendChild(chip);
+
+    rowsEl.innerHTML = "";
+    r.rows.forEach(([k,v], i) => {
+      const div = document.createElement("div");
+      div.className = "rrow" + (i === r.rows.length-1 ? " strong" : "");
+      const a = document.createElement("span"); a.textContent = k;
+      const b = document.createElement("b"); b.textContent = v;
+      div.appendChild(a); div.appendChild(b); rowsEl.appendChild(div);
+    });
+    rowsEl.hidden = false;
+
+    if (r.deadline){
+      deadlineEl.hidden = false;
+      deadlineEl.innerHTML =
+        '반환 기한 <span class="d-day">' + fmtDate(r.deadline) + "(" + WD[r.deadline.getDay()] + ")</span> 까지" +
+        "<small>반환사유 발생일부터 5일 이내 (학원법 시행령 제18조 제3항). 기산일·공휴일 처리는 해석 여지가 있어 여유를 두는 편이 안전합니다.</small>";
+    } else { deadlineEl.hidden = true; }
+
+    if (typeof r.gaugeRatio === "number"){
+      gauge.hidden = false; legend.hidden = false;
+      const p = Math.max(0, Math.min(1, r.gaugeRatio));
+      fill.style.width = (p*100).toFixed(2) + "%";
+    } else { gauge.hidden = true; legend.hidden = true; }
+
+    if (r.warnings.length){ warnEl.classList.remove("hidden"); warnEl.textContent = r.warnings.join(" "); }
+    actions.hidden = false;
+    lastName = makeLetter(s, r);
+    return r;
+  }
+
+  /* ---------------- copy texts ---------------- */
+  function wonStr(n){ return won(n) + "원"; }
+  function unitLabel(s){ return s.unit === "time" ? "교습시간" : "수업 회차"; }
+  function fmtUnits(s, v){
+    if (s.unit === "count") return v + "회";
+    const h = Math.floor(v/60), m = v%60;
+    return (h? h + "시간 ":"") + (m? m + "분":"") || "0분";
+  }
+
+  function makeLetter(s, r){
+    const lines = [];
+    lines.push("[학원명] 교습비 반환 안내");
+    lines.push("");
+    lines.push("- 납부 금액: " + wonStr(s.paid));
+    if (s.period === "multi" && r.kind === "multi") lines.push("- 교습기간: " + s.months + "개월 (" + s.monthIndex + "개월차 중도 종료)");
+    lines.push("- 반환사유 발생일: " + (s.eventDate ? fmtDate(s.eventDate) : "-"));
+    if (r.kind === "month" || r.kind === "multi"){
+      lines.push("- 경과 " + unitLabel(s) + ": " + fmtUnits(s, s.total) + " 중 " + fmtUnits(s, s.elapsed) + " (" + pct1(r.ratio) + ")");
+    }
+    lines.push("- 적용 기준: 학원법 시행령 별표 4 / " + (r.bracket ? r.bracket.label + " → " + r.bracket.rule : r.bracketText));
+    lines.push("- 반환 금액: " + wonStr(r.amount));
+    if (r.deadline) lines.push("- 반환 기한: " + fmtDate(r.deadline) + "(" + WD[r.deadline.getDay()] + ") 까지 (반환사유 발생일부터 5일 이내)");
+    lines.push("");
+    lines.push("반환은 등록하실 때 알려 주신 계좌로 입금드리겠습니다. 확인 후 회신 부탁드립니다.");
+    return lines.join("\n");
+  }
+
+  function summaryText(){
+    const s = readState(); const r = compute(s);
+    if (!r.ok) return "";
+    return makeLetter(s, r);
+  }
+
+  async function copyText(text, btn, doneLabel){
+    if (!text) return;
+    try{
+      if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); }
+      else {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position="fixed"; ta.style.top="-1000px"; ta.setAttribute("readonly","");
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      const old = btn.textContent; btn.textContent = doneLabel || "복사됨 ✓"; btn.classList.add("done");
+      setTimeout(()=>{ btn.textContent = old; btn.classList.remove("done"); }, 1600);
+    }catch(e){
+      const box = $("msgbox"); box.textContent = text; box.classList.add("show");
+    }
+  }
+
+  /* ---------------- UI wiring ---------------- */
+  function syncVis(){
+    const period = document.querySelector('input[name=period]:checked').value;
+    const reason = document.querySelector('input[name=reason]:checked').value;
+    const unit = document.querySelector('input[name=unit]:checked').value;
+
+    $("multi-fields").classList.toggle("hidden", !(period === "multi" && reason === "self"));
+    $("self-fields").classList.toggle("hidden", reason !== "self");
+    $("academy-fields").classList.toggle("hidden", reason !== "academy");
+    $("startDateSelf").closest(".field").classList.toggle("hidden", reason !== "self");
+
+    // 회차 모드에서는 분 입력 숨김
+    const isCount = unit === "count";
+    $("totalM").closest(".input-shell").classList.toggle("hidden", isCount);
+    $("elapsedM").closest(".input-shell").classList.toggle("hidden", isCount);
+    $("total-lbl").textContent = isCount ? "총 수업 회차" : "총 교습시간";
+    $("elapsed-lbl").textContent = isCount ? "경과한 수업 회차" : "경과한 교습시간";
+    $("totalH").placeholder = isCount ? "8" : "48";
+    $("elapsedH").placeholder = isCount ? "3" : "20";
+    $("unit-help").textContent = "예시 값이 채워져 있습니다. 숫자만 바꾸면 바로 다시 계산됩니다. " + (isCount
+      ? "한 달에 8회 수업 중 3회를 나갔다면 총 8회·경과 3회입니다. 회차마다 수업시간이 같을 때 정확합니다."
+      : "1개월 과정에서 주 2회·1시간 수업이면 총 교습시간은 8시간입니다.");
+
+    // 그만둔 달 선택지 갱신
+    const months = Math.max(2, num($("months").value) || 2);
+    const sel = $("monthIndex");
+    const keep = sel.value;
+    if (sel.options.length !== months){
+      sel.innerHTML = "";
+      for (let i=1;i<=months;i++){
+        const o = document.createElement("option"); o.value = String(i); o.textContent = i + "개월차"; sel.appendChild(o);
+      }
+      sel.value = (Number(keep) <= months && keep) ? keep : "1";
+    }
+    // 월 교습비 자동 표시
+    const paid = num($("paid").value);
+    const mf = $("monthFee");
+    if (!mf.dataset.touched && paid > 0){ mf.placeholder = won(paid / months); }
+  }
+
+  const moneyIds = ["paid","monthFee"];
+  moneyIds.forEach(id => {
+    const el = $(id);
+    el.addEventListener("input", () => {
+      el.dataset.touched = "1";
+      const raw = el.value.replace(/[^\d]/g,"");
+      el.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+      syncVis();   // 월 교습비 자동 표시(placeholder) 갱신
+      render();
+    });
+  });
+
+  // 기본 날짜: 오늘
+  $("eventDate").value = todayISO();
+
+  const onInput = () => { syncVis(); render(); };
+  document.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", onInput));
+  ["months","monthIndex"].forEach(id => $(id).addEventListener("input", onInput));
+  ["totalH","totalM","elapsedH","elapsedM","startDate","endDate","eventDate","startDateSelf"].forEach(id => {
+    $(id).addEventListener("input", onInput);
+    $(id).addEventListener("change", onInput);
+  });
+
+  $("copy-summary").addEventListener("click", (e) => copyText(summaryText(), e.currentTarget));
+  $("copy-letter").addEventListener("click", (e) => {
+    const s = readState(); const r = compute(s);
+    if (!r.ok) return;
+    copyText(lastName, e.currentTarget, "문자 복사됨 ✓");
+  });
+
+  document.querySelector('input[name=period][value=month]').checked = true;
+
+  // 초기 상태: 모바일에서 바로 결과가 보이도록 기본 예시를 채워 둔다
+  syncVis(); render();
+
+  // 테스트/검증용 (숫자 검산 스크립트가 사용)
+  window.__refund = { compute, bracket, readState, parseDate };
+})();
+</script>
+</body>
+</html>
